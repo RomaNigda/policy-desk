@@ -17,6 +17,21 @@ CREATE TABLE IF NOT EXISTS policy_chunks (
     section_index INTEGER NOT NULL CHECK (section_index > 0),
     heading TEXT NOT NULL,
     content TEXT NOT NULL,
-    embedding VECTOR(1536) NOT NULL,
+    embedding VECTOR(1024) NOT NULL,
     UNIQUE (version_id, section_index)
 );
+
+-- Migrate a database created before switching the embedding model to bge-m3.
+DO '
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM pg_attribute
+        WHERE attrelid = ''policy_chunks''::regclass
+          AND attname = ''embedding''
+          AND atttypmod = 1536
+    ) THEN
+        ALTER TABLE policy_chunks ALTER COLUMN embedding TYPE VECTOR(1024);
+    END IF;
+END;
+';
