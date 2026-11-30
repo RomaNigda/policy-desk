@@ -10,10 +10,64 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       interval: 5s
       timeout: 3s
       retries: 10
 
+  ollama:
+    image: &ollama-image ollama/ollama:0.40.18
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "OLLAMA_HOST=http://127.0.0.1:11434 ollama list > /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  ollama-models:
+    image: *ollama-image
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      POLICY_DESK_CHAT_MODEL: &chat-model ${POLICY_DESK_CHAT_MODEL:-qwen3:4b}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        ollama show bge-m3 > /dev/null 2>&1 || ollama pull bge-m3
+        ollama show "$${POLICY_DESK_CHAT_MODEL}" > /dev/null 2>&1 || ollama pull "$${POLICY_DESK_CHAT_MODEL}"
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama-models:
+        condition: service_completed_successfully
+    environment:
+      POLICY_DESK_DB_URL: jdbc:postgresql://db:5432/policy_desk
+      POLICY_DESK_DB_USER: ${POLICY_DESK_DB_USER:-policy_desk}
+      POLICY_DESK_DB_PASSWORD: ${POLICY_DESK_DB_PASSWORD:-policy_desk_local}
+      POLICY_DESK_OLLAMA_URL: http://ollama:11434
+      POLICY_DESK_CHAT_MODEL: *chat-model
+      POLICY_DESK_CHAT_THINK: ${POLICY_DESK_CHAT_THINK:-true}
+    ports:
+      - "127.0.0.1:${POLICY_DESK_HTTP_PORT:-8080}:8080"
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        java -jar /app/policy-desk.jar --spring.profiles.active=import --spring.main.web-application-type=none
+        exec java -jar /app/policy-desk.jar
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "4", "http://127.0.0.1:8080/actuator/health"]
+      start_period: 90s
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
 volumes:
   postgres_data:
+  ollama_data:
