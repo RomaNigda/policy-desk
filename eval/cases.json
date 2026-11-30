@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "returns-last-day-of-v1",
+      "question": "Чи можна повернути фізичний товар через 20 днів після покупки?",
+      "purchaseDate": "2026-06-30",
+      "expectedStatus": "ANSWERED",
+      "expectedAnswer": "Ні. Стандартний строк повернення становить 14 календарних днів із дати покупки.",
+      "expectedSources": [
+        {
+          "document": "returns-v1.md",
+          "section": "Строк повернення"
+        }
+      ]
+    },
+    {
+      "id": "returns-first-day-of-v2",
+      "question": "Чи можна повернути фізичний товар через 20 днів після покупки?",
+      "purchaseDate": "2026-07-01",
+      "expectedStatus": "ANSWERED",
+      "expectedAnswer": "За стандартним строком — так. 20 днів укладаються у 30 календарних днів із дати покупки.",
+      "expectedSources": [
+        {
+          "document": "returns-v2.md",
+          "section": "Строк повернення"
+        }
+      ]
+    },
+    {
+      "id": "returns-opened-packaging",
+      "question": "Чи приймуть товар, якщо я відкрив коробку, але вона ціла, товаром не користувався і комплект повний?",
+      "purchaseDate": "2026-07-15",
+      "expectedStatus": "ANSWERED",
+      "expectedAnswer": "За вимогами до стану товару — так. Відкриту оригінальну упаковку приймають, якщо вона ціла, товар невикористаний і комплект повний.",
+      "expectedSources": [
+        {
+          "document": "returns-v2.md",
+          "section": "Стан товару"
+        }
+      ]
+    },
+    {
+      "id": "returns-proof-of-purchase",
+      "question": "Я загубив чек, але маю номер замовлення. Чи вистачить його для оформлення повернення?",
+      "purchaseDate": "2026-05-20",
+      "expectedStatus": "ANSWERED",
+      "expectedAnswer": "Так, достатньо номера замовлення.",
+      "expectedSources": [
+        {
+          "document": "returns-v1.md",
+          "section": "Підтвердження покупки"
+        }
+      ]
+    },
+    {
+      "id": "refund-request-location",
+      "question": "Де в особистому кабінеті подати заявку на повернення товару?",
+      "purchaseDate": "2026-07-15",
+      "expectedStatus": "ANSWERED",
+      "expectedAnswer": "Відкрийте «Мої замовлення» й натисніть «Оформити повернення» біля потрібного замовлення.",
+      "expectedSources": [
+        {
+          "document": "refunds.md",
+          "section": "Подання заявки"
+        }
+      ]
+    },
+    {
+      "id": "refund-processing-time",
+      "question": "Скільки чекати на гроші після того, як магазин підтвердив приймання поверненого товару?",
+      "purchaseDate": "2026-07-15",
+      "expectedStatus": "ANSWERED",
+      "expectedAnswer": "До 5 робочих днів після підтвердження приймання поверненого товару.",
+      "expectedSources": [
+        {
+          "document": "refunds.md",
+          "section": "Строк повернення коштів"
+        }
+      ]
+    },
+    {
+      "id": "delivery-stalled-tracking",
+      "question": "Статус посилки не змінюється вже три робочі дні. Куди звернутися і які дані вказати?",
+      "purchaseDate": "2026-07-15",
+      "expectedStatus": "ANSWERED",
+      "expectedAnswer": "Напишіть у чат підтримки магазину й вкажіть номер замовлення та номер накладної.",
+      "expectedSources": [
+        {
+          "document": "delivery.md",
+          "section": "Затримка доставки"
+        }
+      ]
+    },
+    {
+      "id": "unknown-gift-certificate",
+      "question": "Чи можна повернути електронний подарунковий сертифікат після часткового використання?",
+      "purchaseDate": "2026-07-15",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE",
+      "expectedAnswer": null,
+      "expectedSources": []
+    },
+    {
+      "id": "unknown-third-party-repair",
+      "question": "Чи відшкодовує магазин вартість ремонту, який я замовив у сторонній майстерні?",
+      "purchaseDate": "2026-07-15",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE",
+      "expectedAnswer": null,
+      "expectedSources": []
+    },
+    {
+      "id": "unknown-promo-code-combination",
+      "question": "Чи можна використати два промокоди в одному замовленні?",
+      "purchaseDate": "2026-07-15",
+      "expectedStatus": "INSUFFICIENT_EVIDENCE",
+      "expectedAnswer": null,
+      "expectedSources": []
+    }
+  ]
+}

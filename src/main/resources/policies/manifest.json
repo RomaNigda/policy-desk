@@ -1,0 +1,32 @@
+{
+  "documents": [
+    {
+      "documentKey": "returns",
+      "version": 1,
+      "file": "returns-v1.md",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-07-01"
+    },
+    {
+      "documentKey": "returns",
+      "version": 2,
+      "file": "returns-v2.md",
+      "effectiveFrom": "2026-07-01",
+      "effectiveTo": null
+    },
+    {
+      "documentKey": "refunds",
+      "version": 1,
+      "file": "refunds.md",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    },
+    {
+      "documentKey": "delivery",
+      "version": 1,
+      "file": "delivery.md",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    }
+  ]
+}
