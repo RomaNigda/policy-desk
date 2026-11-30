@@ -1,0 +1,19 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: policy_desk
+      POSTGRES_USER: ${POLICY_DESK_DB_USER:-policy_desk}
+      POSTGRES_PASSWORD: ${POLICY_DESK_DB_PASSWORD:-policy_desk_local}
+    ports:
+      - "127.0.0.1:${POLICY_DESK_DB_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
