@@ -6,6 +6,8 @@
       "purchaseDate": "2026-06-30",
       "expectedStatus": "ANSWERED",
       "expectedAnswer": "Ні. Стандартний строк повернення становить 14 календарних днів із дати покупки.",
+      "expectedAnswerDecision": "ні",
+      "expectedAnswerFragments": ["14 календарних дн"],
       "expectedSources": [
         {
           "document": "returns-v1.md",
@@ -19,6 +21,8 @@
       "purchaseDate": "2026-07-01",
       "expectedStatus": "ANSWERED",
       "expectedAnswer": "За стандартним строком — так. 20 днів укладаються у 30 календарних днів із дати покупки.",
+      "expectedAnswerDecision": "так",
+      "expectedAnswerFragments": ["30 календарних дн"],
       "expectedSources": [
         {
           "document": "returns-v2.md",
@@ -32,6 +36,7 @@
       "purchaseDate": "2026-07-15",
       "expectedStatus": "ANSWERED",
       "expectedAnswer": "За вимогами до стану товару — так. Відкриту оригінальну упаковку приймають, якщо вона ціла, товар невикористаний і комплект повний.",
+      "expectedAnswerFragments": ["упаков", "невикористан", "комплект"],
       "expectedSources": [
         {
           "document": "returns-v2.md",
@@ -45,6 +50,7 @@
       "purchaseDate": "2026-05-20",
       "expectedStatus": "ANSWERED",
       "expectedAnswer": "Так, достатньо номера замовлення.",
+      "expectedAnswerFragments": ["номер", "замовлен"],
       "expectedSources": [
         {
           "document": "returns-v1.md",
@@ -58,6 +64,7 @@
       "purchaseDate": "2026-07-15",
       "expectedStatus": "ANSWERED",
       "expectedAnswer": "Відкрийте «Мої замовлення» й натисніть «Оформити повернення» біля потрібного замовлення.",
+      "expectedAnswerFragments": ["мої замовлення", "оформити повернення"],
       "expectedSources": [
         {
           "document": "refunds.md",
@@ -71,6 +78,7 @@
       "purchaseDate": "2026-07-15",
       "expectedStatus": "ANSWERED",
       "expectedAnswer": "До 5 робочих днів після підтвердження приймання поверненого товару.",
+      "expectedAnswerFragments": ["5 робочих дн"],
       "expectedSources": [
         {
           "document": "refunds.md",
@@ -84,6 +92,7 @@
       "purchaseDate": "2026-07-15",
       "expectedStatus": "ANSWERED",
       "expectedAnswer": "Напишіть у чат підтримки магазину й вкажіть номер замовлення та номер накладної.",
+      "expectedAnswerFragments": ["чат", "номер", "замовлен", "накладн"],
       "expectedSources": [
         {
           "document": "delivery.md",
